@@ -90,13 +90,6 @@ python3 scripts/export/convert_tcn_rknn.py
 
 实际导出参数应与训练使用的 `feature_mode`、类别映射和模型结构保持一致。
 
-## 技术文档
-
-完整数据采集、训练、模型转换、板端推理和双屏交互说明见：
-
-- `docs/system-technical-architecture.md`
-- `docs/patient-ui-redesign.md`
-- `docs/doctor-ui-redesign.md`
 
 ## 开源协议
 
