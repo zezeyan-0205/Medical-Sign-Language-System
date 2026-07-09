@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.10)
+project(MedicalSignLanguageSystem LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+
+find_package(Threads REQUIRED)
+find_package(OpenCV REQUIRED COMPONENTS core imgcodecs imgproc videoio)
+find_package(Qt5 COMPONENTS Core Qml Quick QUIET)
+find_package(PkgConfig QUIET)
+
+if(PkgConfig_FOUND AND NOT (Qt5Qml_FOUND AND Qt5Quick_FOUND))
+    pkg_check_modules(QT5_QML_QUICK QUIET Qt5Qml Qt5Quick)
+endif()
+
+if(Qt5Qml_FOUND AND Qt5Quick_FOUND)
+    add_subdirectory(qt_qml_app)
+elseif(Qt5Core_FOUND AND QT5_QML_QUICK_FOUND)
+    set(SIGN_QML_USE_PKGCONFIG ON)
+    add_subdirectory(qt_qml_app)
+else()
+    message(FATAL_ERROR "Qt5 Qml/Quick was not found. Install qtdeclarative5-dev.")
+endif()
